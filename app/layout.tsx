@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Space_Grotesk, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { AgentationProvider } from "@/components/AgentationProvider";
 
@@ -15,9 +15,22 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Ship Studio",
-  description: "Build marketing sites with Claude Code. No coding required.",
+  title: "DevLaunch — Ship code, not config",
+  description:
+    "The developer platform that gets out of your way. Zero-config deploys, type-safe configuration, and a CLI that feels like magic.",
+  openGraph: {
+    title: "DevLaunch — Ship code, not config",
+    description:
+      "The developer platform that gets out of your way. Zero-config deploys, type-safe configuration, and a CLI that feels like magic.",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -26,7 +39,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${dmSans.variable}`}>
+    <html
+      lang="en"
+      className={`${spaceGrotesk.variable} ${dmSans.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="font-[family-name:var(--font-body)] antialiased">
         {children}
         <AgentationProvider />
